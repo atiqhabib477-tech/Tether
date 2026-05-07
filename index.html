@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Tether Land</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:tahoma;
+    background:linear-gradient(135deg,#1877f2,#42a5f5);
+}
+
+/* CENTER */
+
+.center{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* BOX */
+
+.box{
+    width:360px;
+    background:white;
+    padding:25px;
+    border-radius:18px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* TITLE */
+
+.title{
+    text-align:center;
+    font-size:25px;
+    color:#1877f2;
+    margin-bottom:15px;
+    font-weight:bold;
+}
+
+/* INPUTS */
+
+input,select{
+    width:100%;
+    padding:13px;
+    margin-top:10px;
+    border-radius:12px;
+    border:1px solid #ddd;
+    box-sizing:border-box;
+    outline:none;
+    transition:0.3s;
+}
+
+input:focus,
+select:focus{
+    border-color:#1877f2;
+    box-shadow:0 0 10px rgba(24,119,242,0.2);
+}
+
+/* BUTTON */
+
+button{
+    width:100%;
+    padding:13px;
+    margin-top:15px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(135deg,#1877f2,#42a5f5);
+    color:white;
+    cursor:pointer;
+    font-size:15px;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.02);
+}
+
+/* LINKS */
+
+.link{
+    text-align:center;
+    margin-top:12px;
+    color:#1877f2;
+    cursor:pointer;
+}
+
+.hidden{
+    display:none;
+}
+
+/* MESSAGE */
+
+.msg{
+    position:fixed;
+    top:20px;
+    right:20px;
+    min-width:240px;
+    max-width:320px;
+    padding:14px 18px;
+    border-radius:15px;
+    color:white;
+    opacity:0;
+    transform:translateY(-30px) scale(0.8);
+    transition:0.4s;
+    z-index:9999;
+    box-shadow:0 10px 25px rgba(0,0,0,0.25);
+    font-size:14px;
+}
+
+.msg.show{
+    opacity:1;
+    transform:translateY(0) scale(1);
+    animation:bounceIn 0.5s;
+}
+
+.success{
+    background:linear-gradient(135deg,#00b09b,#28a745);
+}
+
+.error{
+    background:linear-gradient(135deg,#ff416c,#dc3545);
+}
+
+@keyframes bounceIn{
+
+0%{
+opacity:0;
+transform:translateY(-40px) scale(0.7);
+}
+
+60%{
+opacity:1;
+transform:translateY(10px) scale(1.05);
+}
+
+100%{
+transform:translateY(0) scale(1);
+}
+}
+
+/* HOME */
+
+.home{
+    display:none;
+}
+
+.topbar{
+    background:#1877f2;
+    color:white;
+    padding:15px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.menu{
+    font-size:24px;
+    cursor:pointer;
+}
+
+/* BALANCE */
+
+.balance{
+    background:white;
+    margin:15px;
+    padding:15px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+}
+
+.post{
+    background:white;
+    margin:10px;
+    padding:15px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+}
+
+/* SIDEBAR */
+
+.sidebar{
+    position:fixed;
+    top:0;
+    right:-280px;
+    width:250px;
+    height:100%;
+    background:white;
+    transition:0.3s;
+    box-shadow:-2px 0 10px rgba(0,0,0,0.2);
+    padding:10px;
+    z-index:999;
+}
+
+.sidebar.open{
+    right:0;
+}
+
+.close{
+    font-size:20px;
+    cursor:pointer;
+    text-align:left;
+    padding:5px;
+}
+
+.item{
+    padding:13px;
+    border-bottom:1px solid #eee;
+    cursor:pointer;
+    border-radius:10px;
+    transition:0.3s;
+}
+
+.item:hover{
+    background:#f5f7ff;
+    transform:translateX(-3px);
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="msgBox" class="msg"></div>
+
+<!-- AUTH -->
+
+<div id="authPage" class="center">
+
+<!-- LOGIN -->
+
+<div class="box" id="loginBox">
+
+<div class="title">Tether Land</div>
+
+<input id="loginEmail" placeholder="ایمیل">
+
+<input id="loginPass" type="password" placeholder="رمز عبور">
+
+<button onclick="login()">ورود</button>
+
+<div class="link" onclick="showSignup()">
+ثبت نام
+</div>
+
+</div>
+
+<!-- SIGNUP -->
+
+<div class="box hidden" id="signupBox">
+
+<div class="title">ثبت نام</div>
+
+<input id="name" placeholder="نام کامل">
+
+<input id="email" placeholder="ایمیل">
+
+<input id="pass" type="password" placeholder="رمز عبور">
+
+<select id="country">
+<option value="">انتخاب کشور</option>
+<option>افغانستان</option>
+<option>ایران</option>
+<option>پاکستان</option>
+<option>ترکیه</option>
+</select>
+
+<button onclick="signup()">ساخت حساب</button>
+
+<div class="link" onclick="showLogin()">
+برگشت
+</div>
+
+</div>
+
+</div>
+
+<!-- HOME -->
+
+<div id="homePage" class="home">
+
+<div class="topbar">
+
+<div>
+<div id="userName">کاربر</div>
+<div id="userId" style="font-size:12px"></div>
+</div>
+
+<div class="menu" onclick="toggleMenu()">☰</div>
+
+</div>
+
+<div class="balance">
+موجودی شما:
+<b id="balance">3 USDT</b>
+</div>
+
+<!-- BONUS -->
+
+<div class="balance">
+
+<h3>🎁 بونس روزانه</h3>
+
+<p id="bonusStatus">
+هر 24 ساعت میتوانید 0.50 USDT دریافت کنید
+</p>
+
+<button id="bonusBtn" onclick="claimBonus()">
+دریافت بونس 0.50 USDT
+</button>
+
+</div>
+
+<div class="post">
+🎉 خوش آمدید به Tether Land
+</div>
+
+</div>
+
+<!-- WALLET -->
+
+<div id="walletPage" class="home">
+
+<div class="topbar">
+<div>💼 کیف پول</div>
+
+<div onclick="backHome()" style="cursor:pointer">
+⬅ برگشت
+</div>
+</div>
+
+<div class="balance">
+
+<h3>موجودی شما</h3>
+
+<h2 id="walletBalance">0 USDT</h2>
+
+</div>
+
+<div class="balance">
+
+<h3>معادل افغانی</h3>
+
+<h2 id="afnBalance">0 AFN</h2>
+
+</div>
+
+</div>
+
+<!-- DEPOSIT -->
+
+<div id="depositPage" class="home">
+
+<div class="topbar">
+<div>➕ افزایش موجودی</div>
+
+<div onclick="backHome()" style="cursor:pointer">
+⬅ برگشت
+</div>
+</div>
+
+<div class="balance">
+
+<h3>درخواست افزایش موجودی</h3>
+
+<button onclick="sendWhatsApp('989361714632')">
+واتساپ 1
+</button>
+
+<button onclick="sendWhatsApp('4915510526618')">
+واتساپ 2
+</button>
+
+</div>
+
+</div>
+
+<!-- SEND FRIEND -->
+
+<div id="sendPage" class="home">
+
+<div class="topbar">
+<div>👤 ارسال به دوست</div>
+
+<div onclick="backHome()" style="cursor:pointer">
+⬅ برگشت
+</div>
+</div>
+
+<div class="balance">
+
+<input id="friendEmail" placeholder="ایمیل دوست">
+
+<input id="sendAmount"
+type="number"
+placeholder="مقدار (حداکثر 50 USDT)">
+
+<button onclick="sendToFriend()">
+ارسال
+</button>
+
+</div>
+
+</div>
+
+<!-- SEND WALLET -->
+
+<div id="withdrawPage" class="home">
+
+<div class="topbar">
+
+<div>💸 ارسال به کیف پول</div>
+
+<div onclick="backHome()" style="cursor:pointer">
+⬅ برگشت
+</div>
+
+</div>
+
+<div class="balance">
+
+<input id="walletAddress"
+placeholder="آدرس کیف پول">
+
+<input id="withdrawAmount"
+type="number"
+placeholder="مقدار (حداقل 100 USDT)">
+
+<select id="walletType">
+<option value="">انتخاب کیف پول</option>
+<option>Binance</option>
+<option>Trust Wallet</option>
+</select>
+
+<button onclick="sendToWallet()">
+ارسال
+</button>
+
+</div>
+
+</div>
+
+<!-- INVEST PAGE -->
+
+<div id="investPage" class="home">
+
+<div class="topbar">
+
+<div>📈 سرمایه گذاری</div>
+
+<div onclick="backHome()" style="cursor:pointer">
+⬅ برگشت
+</div>
+
+</div>
+
+<div class="balance">
+
+<h3>پلن های سرمایه گذاری</h3>
+
+<button onclick="buyPlan(50,5)">
+💰 سرمایه 50 USDT | سود روزانه 5%
+</button>
+
+<button onclick="buyPlan(100,11)">
+💰 سرمایه 100 USDT | سود روزانه 11%
+</button>
+
+<button onclick="buyPlan(250,20)">
+💰 سرمایه 250 USDT | سود روزانه 20%
+</button>
+
+<button onclick="buyPlan(300,25)">
+💰 سرمایه 300 USDT | سود روزانه 25%
+</button>
+
+</div>
+
+<div class="balance">
+
+<h3>سرمایه فعال شما</h3>
+
+<div id="activePlan">
+هیچ سرمایه گذاری فعال نیست
+</div>
+
+</div>
+
+</div>
+
+<!-- ABOUT PAGE -->
+
+<div id="aboutPage" class="home">
+
+<div class="topbar">
+
+<div>ℹ️ درباره اپلیکیشن</div>
+
+<div onclick="backHome()" style="cursor:pointer">
+⬅ برگشت
+</div>
+
+</div>
+
+<div class="balance">
+
+<h2>Tether Land</h2>
+
+<p>
+این اپلیکیشن برای مدیریت موجودی،
+ارسال تتر، سرمایه گذاری و انتقال دارایی طراحی شده است.
+</p>
+
+<p>
+نسخه: 1.0
+</p>
+
+<p>
+پشتیبانی 24 ساعته
+</p>
+
+</div>
+
+</div>
+
+<!-- SIDEBAR -->
+
+<div id="sidebar" class="sidebar">
+
+<div class="close" onclick="toggleMenu()">✖</div>
+
+<div class="item" onclick="openWallet()">
+💼 کیف پول
+</div>
+
+<div class="item" onclick="openDeposit()">
+➕ افزایش موجودی
+</div>
+
+<div class="item" onclick="openSend()">
+👤 ارسال به دوست
+</div>
+
+<div class="item" onclick="openWithdraw()">
+💸 ارسال به کیف پول
+</div>
+
+<div class="item" onclick="openInvest()">
+📈 سرمایه گذاری
+</div>
+
+<div class="item" onclick="openAbout()">
+ℹ️ درباره اپلیکیشن
+</div>
+
+<div class="item" onclick="logout()">
+🚪 خروج
+</div>
+
+</div>
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+getAuth,
+createUserWithEmailAndPassword,
+signInWithEmailAndPassword
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+/* FIREBASE */
+
+const firebaseConfig = {
+
+apiKey: "AIzaSyDVXXPUsEXEmmX4afVwFzlz5d7WAsczP3U",
+
+authDomain: "mohammadi-afe73.firebaseapp.com",
+
+projectId: "mohammadi-afe73"
+
+};
+
+const app = initializeApp(firebaseConfig);
+
+const auth = getAuth(app);
+
+let rate = 64.50;
+
+/* MESSAGE */
+
+function showMsg(text,type){
+
+const box = document.getElementById("msgBox");
+
+box.innerHTML = text;
+
+box.className = "msg " + type;
+
+setTimeout(()=>{
+box.classList.add("show");
+},50);
+
+setTimeout(()=>{
+box.classList.remove("show");
+},3000);
+}
+
+/* AUTH */
+
+window.showSignup = ()=>{
+
+document.getElementById("loginBox")
+.classList.add("hidden");
+
+document.getElementById("signupBox")
+.classList.remove("hidden");
+};
+
+window.showLogin = ()=>{
+
+document.getElementById("signupBox")
+.classList.add("hidden");
+
+document.getElementById("loginBox")
+.classList.remove("hidden");
+};
+
+/* SIGNUP */
+
+window.signup = async ()=>{
+
+try{
+
+const nameVal =
+document.getElementById("name").value.trim();
+
+const emailVal =
+document.getElementById("email").value.trim();
+
+const passVal =
+document.getElementById("pass").value;
+
+if(!nameVal || !emailVal || !passVal){
+
+showMsg(
+"❌ لطفاً تمام فیلدها را کامل کنید",
+"error"
+);
+
+return;
+}
+
+const cred =
+await createUserWithEmailAndPassword(
+auth,
+emailVal,
+passVal
+);
+
+const uid = cred.user.uid;
+
+localStorage.setItem(
+"name_" + uid,
+nameVal
+);
+
+localStorage.setItem(
+"balance_" + uid,
+"3"
+);
+
+showMsg(
+"✅ ثبت نام با موفقیت انجام شد",
+"success"
+);
+
+showLogin();
+
+}catch(e){
+
+showMsg(
+"❌ خطا در ثبت نام",
+"error"
+);
+}
+};
+
+/* LOGIN */
+
+window.login = async ()=>{
+
+try{
+
+const emailVal =
+document.getElementById("loginEmail")
+.value.trim();
+
+const passVal =
+document.getElementById("loginPass")
+.value;
+
+const result =
+await signInWithEmailAndPassword(
+auth,
+emailVal,
+passVal
+);
+
+const uid = result.user.uid;
+
+const name =
+localStorage.getItem("name_" + uid)
+|| "کاربر";
+
+const balance =
+localStorage.getItem("balance_" + uid)
+|| "3";
+
+document.getElementById("authPage")
+.style.display = "none";
+
+document.getElementById("homePage")
+.style.display = "block";
+
+document.getElementById("userName")
+.innerText = name;
+
+document.getElementById("userId")
+.innerText = uid;
+
+document.getElementById("balance")
+.innerText = balance + " USDT";
+
+showMsg(
+"✅ ورود موفق بود",
+"success"
+);
+
+updateBonusStatus();
+
+}catch(e){
+
+showMsg(
+"❌ ایمیل یا رمز عبور اشتباه است",
+"error"
+);
+}
+};
+
+/* DAILY BONUS */
+
+window.claimBonus = ()=>{
+
+const uid = auth.currentUser.uid;
+
+const lastBonus =
+parseInt(
+localStorage.getItem("bonusTime_" + uid)
+|| "0"
+);
+
+const now = Date.now();
+
+const waitTime = 86400000;
+
+if(now - lastBonus < waitTime){
+
+const remain =
+waitTime - (now - lastBonus);
+
+const hours =
+Math.floor(remain / 3600000);
+
+const minutes =
+Math.floor((remain % 3600000) / 60000);
+
+showMsg(
+`⏳ ${hours} ساعت و ${minutes} دقیقه دیگر`,
+"error"
+);
+
+return;
+}
+
+let balance = parseFloat(
+localStorage.getItem("balance_" + uid)
+|| "3"
+);
+
+balance += 0.50;
+
+localStorage.setItem(
+"balance_" + uid,
+balance.toFixed(2)
+);
+
+localStorage.setItem(
+"bonusTime_" + uid,
+now
+);
+
+document.getElementById("balance")
+.innerText =
+balance.toFixed(2) + " USDT";
+
+showMsg(
+"🎉 0.50 USDT بونس دریافت شد",
+"success"
+);
+
+updateBonusStatus();
+};
+
+function updateBonusStatus(){
+
+if(!auth.currentUser) return;
+
+const uid = auth.currentUser.uid;
+
+const lastBonus =
+parseInt(
+localStorage.getItem("bonusTime_" + uid)
+|| "0"
+);
+
+const now = Date.now();
+
+const waitTime = 86400000;
+
+const btn =
+document.getElementById("bonusBtn");
+
+const status =
+document.getElementById("bonusStatus");
+
+if(now - lastBonus >= waitTime){
+
+btn.disabled = false;
+
+btn.style.opacity = "1";
+
+status.innerText =
+"🎁 بونس آماده دریافت است";
+
+}else{
+
+btn.disabled = true;
+
+btn.style.opacity = "0.6";
+
+const remain =
+waitTime - (now - lastBonus);
+
+const hours =
+Math.floor(remain / 3600000);
+
+const minutes =
+Math.floor((remain % 3600000) / 60000);
+
+status.innerText =
+`⏳ ${hours} ساعت و ${minutes} دقیقه باقی مانده`;
+}
+}
+
+setInterval(updateBonusStatus,1000);
+
+/* SEND FRIEND */
+
+window.sendToFriend = ()=>{
+
+const uid = auth.currentUser.uid;
+
+let balance = parseFloat(
+localStorage.getItem("balance_" + uid)
+|| "3"
+);
+
+const amount = parseFloat(
+document.getElementById("sendAmount").value
+);
+
+if(balance < amount){
+
+showMsg("❌ موجودی کافی ندارید","error");
+return;
+}
+
+balance -= amount;
+
+localStorage.setItem(
+"balance_" + uid,
+balance
+);
+
+document.getElementById("balance")
+.innerText = balance + " USDT";
+
+showMsg("✅ انتقال انجام شد","success");
+};
+
+/* SEND WALLET */
+
+window.sendToWallet = ()=>{
+
+showMsg(
+"✅ درخواست ارسال ثبت شد",
+"success"
+);
+};
+
+/* INVEST */
+
+window.buyPlan = (amount,percent)=>{
+
+const uid = auth.currentUser.uid;
+
+let balance = parseFloat(
+localStorage.getItem("balance_" + uid)
+|| "3"
+);
+
+if(balance < amount){
+
+showMsg(
+"❌ موجودی کافی ندارید",
+"error"
+);
+
+return;
+}
+
+if(localStorage.getItem("plan_" + uid)){
+
+showMsg(
+"❌ شما قبلاً سرمایه گذاری فعال دارید",
+"error"
+);
+
+return;
+}
+
+balance -= amount;
+
+localStorage.setItem(
+"balance_" + uid,
+balance
+);
+
+document.getElementById("balance")
+.innerText =
+balance.toFixed(2) + " USDT";
+
+const dailyProfit =
+(amount * percent / 100).toFixed(2);
+
+localStorage.setItem(
+"plan_" + uid,
+
+`
+<div style="background:#f5f7ff;padding:15px;border-radius:15px">
+💰 سرمایه: ${amount} USDT
+<br><br>
+📈 سود روزانه: ${dailyProfit} USDT
+<br><br>
+🔥 درصد سود: ${percent}%
+</div>
+`
+);
+
+localStorage.setItem(
+"dailyProfit_" + uid,
+dailyProfit
+);
+
+localStorage.setItem(
+"profitTime_" + uid,
+Date.now()
+);
+
+document.getElementById("activePlan")
+.innerHTML =
+localStorage.getItem("plan_" + uid);
+
+showMsg(
+"✅ سرمایه گذاری فعال شد",
+"success"
+);
+};
+
+setInterval(()=>{
+
+if(!auth.currentUser) return;
+
+const uid = auth.currentUser.uid;
+
+let balance = parseFloat(
+localStorage.getItem("balance_" + uid)
+|| "0"
+);
+
+let dailyProfit =
+parseFloat(
+localStorage.getItem("dailyProfit_" + uid)
+|| "0"
+);
+
+let lastTime =
+parseInt(
+localStorage.getItem("profitTime_" + uid)
+|| "0"
+);
+
+if(
+dailyProfit > 0 &&
+Date.now() - lastTime >= 86400000
+){
+
+balance += dailyProfit;
+
+localStorage.setItem(
+"balance_" + uid,
+balance
+);
+
+localStorage.setItem(
+"profitTime_" + uid,
+Date.now()
+);
+
+document.getElementById("balance")
+.innerText =
+balance.toFixed(2) + " USDT";
+
+showMsg(
+"✅ سود روزانه اضافه شد",
+"success"
+);
+}
+
+},5000);
+
+/* PAGES */
+
+function hideAllPages(){
+
+document.getElementById("homePage")
+.style.display = "none";
+
+document.getElementById("walletPage")
+.style.display = "none";
+
+document.getElementById("depositPage")
+.style.display = "none";
+
+document.getElementById("sendPage")
+.style.display = "none";
+
+document.getElementById("withdrawPage")
+.style.display = "none";
+
+document.getElementById("investPage")
+.style.display = "none";
+
+document.getElementById("aboutPage")
+.style.display = "none";
+}
+
+window.openWallet = ()=>{
+
+hideAllPages();
+
+document.getElementById("walletPage")
+.style.display = "block";
+
+const uid = auth.currentUser.uid;
+
+let balance =
+localStorage.getItem("balance_" + uid)
+|| "3";
+
+document.getElementById("walletBalance")
+.innerText = balance + " USDT";
+
+document.getElementById("afnBalance")
+.innerText =
+(balance * rate).toFixed(2) + " AFN";
+};
+
+window.openDeposit = ()=>{
+
+hideAllPages();
+
+document.getElementById("depositPage")
+.style.display = "block";
+};
+
+window.openSend = ()=>{
+
+hideAllPages();
+
+document.getElementById("sendPage")
+.style.display = "block";
+};
+
+window.openWithdraw = ()=>{
+
+hideAllPages();
+
+document.getElementById("withdrawPage")
+.style.display = "block";
+};
+
+window.openInvest = ()=>{
+
+hideAllPages();
+
+document.getElementById("investPage")
+.style.display = "block";
+
+const uid = auth.currentUser.uid;
+
+const plan =
+localStorage.getItem("plan_" + uid);
+
+if(plan){
+
+document.getElementById("activePlan")
+.innerHTML = plan;
+}
+};
+
+window.openAbout = ()=>{
+
+hideAllPages();
+
+document.getElementById("aboutPage")
+.style.display = "block";
+};
+
+window.backHome = ()=>{
+
+hideAllPages();
+
+document.getElementById("homePage")
+.style.display = "block";
+};
+
+/* SIDEBAR */
+
+window.toggleMenu = ()=>{
+
+document.getElementById("sidebar")
+.classList.toggle("open");
+};
+
+/* WHATSAPP */
+
+window.sendWhatsApp = (number)=>{
+
+const msg =
+"می‌خواهم موجودی اضافه کنم";
+
+window.open(
+`https://wa.me/${number}?text=${encodeURIComponent(msg)}`
+);
+};
+
+/* LOGOUT */
+
+window.logout = ()=>{
+
+location.reload();
+};
+
+</script>
+
+</body>
+</html>
